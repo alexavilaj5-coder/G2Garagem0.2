@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head> <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚗 G2 Garagem</title> 
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  
+
+<!-- VÍDEO DE INTRODUÇÃO (SEMPRE QUE ABRE) -->
+<div id="containerIntroVideo" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 99999; display: flex; justify-content: center; align-items: center;">
+    <video id="videoIntro" src="imagens/intro.mp4" controls autoplay playsinline style="max-width: 100%; max-height: 100%; object-fit: contain;"></video>
+    <button onclick="fecharIntroVideo()" style="position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.8); color: #fff; border: 1px solid #fff; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 14px; z-index: 100000; font-weight: bold;">Pular Intro ⏭️</button>
+</div>
+
+<div id="app">
+
+<header id="topo">
+  <div id="avisoTopo"></div>
+  <div class="topbar">
+    <div class="empresa">
+      <div class="empresa-info">
+        <h1>🚗 G2 GARAGEM   <small>versão pré lançamento</small> </h1>
+         
+        <div class="hud-mini">
+          <div class="box">
+            <span>💵</span>
+            <small>Caixa</small>
+            <strong id="caixa">R$ CARLOS</strong>
+          </div>
+          <div class="box">
+            <span>📅</span>
+            <small>Data</small>
+            <strong id="dia">1/01</strong>
+          </div>
+          <div class="box">
+            <span>⭐</span>
+            <small>Reputação</small>
+            <strong id="reputacao">0</strong>
+          </div>
+          <div class="box">
+            <span>🚗</span>
+            <small>Vagas</small>
+            <strong id="vagas">0/2</strong>
+          </div>
+          <div class="box">
+            <span>📈</span>
+            <small>Lucro</small>
+            <strong id="lucro">R$ 0</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- APENAS TELA INICIAL -->
+<section id="showroom" style="display:none;">
+  <img id="fotoPrincipal" src="imagens/logo.png" alt="Carro">
+  <h2 id="tituloShowroom">Bem-vindo ao G2 Garage</h2>
+  <p id="descricaoShowroom">Compre, conserte e venda carros para construir a maior garagem do Brasil.</p>
+</section>
+
+<main id="conteudo">
+  <div class="card">
+    <h2>🚗 O INÍCIO DE TUDO!</h2>
+    <p>Você começou sua própria garagem de veículos. Compre carros abaixo da FIPE, faça reparos, negocie com clientes e aumente seu patrimônio.</p>
+  </div>
+</main>
+
+<nav id="menu">
+  <button id="btnPatio">🏠<span>Garagem</span></button>
+  <button id="btnMercado">🛒<span>Comprar</span></button>
+  <button id="btnClientes">👥<span>Vender</span></button>
+  <button id="btnOficina">🔧<span>Oficina</span></button>
+  <button id="btnSom" onclick="abrirLojaSom(0)">🎵<span>Som</span></button>
+  <button id="btnLeilao">🔨<span>Leilão</span></button>
+  <button id="btnBanco">🏦<span>Banco</span></button>
+  <button id="btnEmpresa">🏢<span>Empresa</span></button>
+  <button id="btnEstatisticas" style="display: none !important;" onclick="abrirEstatisticas()">📊<span>Stats</span></button>
+  <button id="btnProximoDia">⏩<span>Dia</span></button>
+</nav>
+
+<div id="alerta" class="alerta">
+  <div class="alerta-box">
+    <h2 id="alertaTitulo">Mensagem</h2>
+    <p id="alertaTexto"></p>
+    <button onclick="fecharAlerta()">OK</button>
+  </div>
+</div>
+
+
+
+<!-- SCRIPTS -->
+<script src="dados.js"></script>
+<script src="anos.js"></script>
+<script src="sound-engine-global.js"></script>
+<script src="som.js"></script>
+<script src="carros.js"></script>
+<script src="arena.js"></script>
+<script src="banco.js"></script>
+<script src="mercado.js"></script>
+<script src="oficina.js"></script>
+<script src="leilao.js"></script>
+<script src="clientes.js"></script>
+<script src="empresa.js"></script>
+<script src="estatisticas.js"></script>
+<script src="tempo.js"></script>
+<script src="save.js"></script>
+<script src="alerta.js"></script>
+<script src="script.js"></script>
+<script src="conquistas.js"></script>
+
+<!-- SCRIPT DE CONTROLE DO VÍDEO DE INTRO -->
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+    let containerVideo = document.getElementById("containerIntroVideo");
+    let elementoVideo = document.getElementById("videoIntro");
+
+    if (containerVideo && elementoVideo) {
+        containerVideo.style.display = "flex";
+        elementoVideo.muted = false;
+        let promessaPlay = elementoVideo.play();
+        
+        if (promessaPlay !== undefined) {
+            promessaPlay.catch(() => {
+                elementoVideo.muted = true;
+                elementoVideo.play();
+            });
+        }
+
+        elementoVideo.onended = () => {
+            fecharIntroVideo();
+        };
+    }
+});
+
+function fecharIntroVideo() {
+    let containerVideo = document.getElementById("containerIntroVideo");
+    let elementoVideo = document.getElementById("videoIntro");
+    
+    if (elementoVideo) elementoVideo.pause();
+
+    if (containerVideo) {
+        containerVideo.style.transition = "opacity 0.6s ease";
+        containerVideo.style.opacity = "0";
+        setTimeout(() => {
+            containerVideo.style.display = "none";
+        }, 600);
+    }
+}
+</script>
+
+</body>
+</html>
