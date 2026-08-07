@@ -14,3 +14,12 @@
     }
   ]
 }
+
+
+{
+  "name": "G2 Garagem",
+  "short_name": "G2 Garagem",
+  "description": "Seu novo game.",
+  "start_url": "/",
+  "display": "standalone"
+}
